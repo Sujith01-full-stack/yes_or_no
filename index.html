@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Yes / No Questions ❤️</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 14px;
+      width: 360px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+      text-align: center;
+      z-index: 10;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #ff4d6d;
+    }
+
+    .question {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: #333;
+      min-height: 50px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 6px;
+    }
+
+    .yes { background-color: #4CAF50; color: white; }
+    .no  { background-color: #f44336; color: white; }
+    .next{ background-color: #ff4d6d; color: white; margin-top: 15px; }
+
+    .answer {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    /* 💖 floating heart animation */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp 5s linear forwards;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+
+    .summary p {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>💚 Yes / No 💔</h2>
+
+  <div id="question" class="question"></div>
+
+  <div>
+    <button class="yes" onclick="answer('Yes')">Yes</button>
+    <button class="no" onclick="answer('No')">No</button>
+  </div>
+
+  <div id="answer" class="answer"></div>
+
+  <button class="next" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+  const yes_no_questions = [
+    "Do you love me?",
+    "Do you feel my absence when I'm not with you?",
+    "Can you imagine a future with me?",
+    "I am important in your life?",
+    "Would you choose me again?",
+    "Do I make you happy?",
+    "Can you trust me completely?",
+    "Would you fight for our relationship?",
+    "Do you feel safe with me?",
+    "Do you want to grow old with me?"
+  ];
+
+  let index = 0;
+  let answers = [];
+
+  const questionEl = document.getElementById("question");
+  const answerEl   = document.getElementById("answer");
+  const yesBtn     = document.querySelector(".yes");
+  const noBtn      = document.querySelector(".no");
+  const nextBtn    = document.querySelector(".next");
+
+  function loadQuestion() {
+    questionEl.textContent = yes_no_questions[index];
+    answerEl.textContent = "";
+  }
+
+  function spawnHeart(type) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = type === "Yes" ? "💚" : "💔";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (18 + Math.random() * 22) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+
+  function answer(choice) {
+    answers[index] = choice;
+
+    answerEl.innerHTML =
+      choice === "Yes"
+        ? "Your answer: <span style='color:#4CAF50'>💚 YES</span>"
+        : "Your answer: <span style='color:#f44336'>💔 NO</span>";
+
+    spawnHeart(choice);
+  }
+
+  function nextQuestion() {
+    if (!answers[index]) {
+      answerEl.innerHTML = "<span style='color:#ff4d6d'>Please select Yes or No 💌</span>";
+      return;
+    }
+
+    index++;
+
+    if (index >= yes_no_questions.length) {
+      showSummary();
+    } else {
+      loadQuestion();
+    }
+  }
+
+  /* ✅ MERGED FINAL showSummary */
+  function showSummary() {
+    questionEl.innerHTML = "<strong>That's All Answer💕</strong>";
+    yesBtn.style.display = "none";
+    noBtn.style.display  = "none";
+    nextBtn.style.display = "none";
+
+    let resultHTML = "<div class='summary'><h3>💖PARTNER Answers</h3>";
+
+    yes_no_questions.forEach((q, i) => {
+      const icon = answers[i] === "Yes" ? "💚" : "💔";
+      resultHTML += `
+        <p>
+          ${i + 1}. ${q}<br>
+          <strong>${icon} ${answers[i]}</strong>
+        </p>
+      `;
+    });
+
+    resultHTML += "</div>";
+    answerEl.innerHTML = resultHTML;
+
+    // 💖 FINAL LOVE RAIN
+    let rainCount = 0;
+    const rain = setInterval(() => {
+      spawnHeart("Yes");
+      rainCount++;
+      if (rainCount > 30) clearInterval(rain);
+    }, 150);
+  }
+
+  loadQuestion();
+</script>
+
+</body>
+</html>
